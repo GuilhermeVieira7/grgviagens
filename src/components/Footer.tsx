@@ -10,7 +10,7 @@ import { Year } from "./Year";
 
 /** Créditos só das fotos publicadas: abertura, vitrine e páginas de destino. */
 const creditKeys = Array.from(
-  new Set<PhotoKey>(["hero-noronha", "gal-santorini", "gal-maldivas", ...showcase.map((s) => s.photo), ...destinations.map((d) => d.photo)]),
+  new Set<PhotoKey>(["hero-noronha", ...showcase.map((s) => s.photo), ...destinations.map((d) => d.photo)]),
 );
 
 export function Footer() {
@@ -107,7 +107,8 @@ export function Footer() {
           </summary>
           <p className="mt-3 max-w-[46rem] text-sm text-white/70">
             Fotografias reais dos destinos, publicadas sob licenças Creative Commons ou em
-            domínio público, via Wikimedia Commons. As imagens não mostram clientes nem a equipe da GRG.
+            domínio público, via Wikimedia Commons. As imagens não mostram clientes nem a equipe da GRG. As pessoas nas
+            ilustrações da página inicial foram criadas com inteligência artificial e não são pessoas reais.
           </p>
           <ul className="mt-4 grid gap-x-8 gap-y-2 text-sm leading-relaxed text-white/75 sm:grid-cols-2 lg:grid-cols-3">
             {creditKeys.map((k) => {

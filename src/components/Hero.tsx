@@ -7,13 +7,12 @@ import { WhatsAppIcon } from "./WhatsAppIcon";
 
 /**
  * Abertura institucional: fundo marfim, título enorme em dois tons de azul e uma
- * composição de viagem (foto em arco, foto redonda, rota de voo tracejada, selo
- * Cadastur e cartão de embarque). Celular: texto primeiro, composição logo abaixo.
+ * composição de viagem (viajante recortada sobre a foto em arco, rota de voo
+ * tracejada, selo Cadastur e cartão de embarque). As pessoas são geradas por IA. Celular: texto primeiro, composição logo abaixo.
  */
 export function Hero() {
   const main = photos["hero-noronha"];
-  const round = photos["gal-santorini"];
-  return (
+    return (
     <section
       id="inicio"
       aria-labelledby="hero-title"
@@ -98,7 +97,7 @@ export function Hero() {
             <Pin className="absolute left-[50%] top-[2%] z-20 h-7 w-7 text-royal/70" />
 
             {/* foto em arco */}
-            <div className="absolute right-0 top-[8%] z-0 h-[82%] w-[66%] overflow-hidden rounded-b-[2rem] rounded-t-[999px] bg-mist shadow-[0_40px_80px_-40px_rgb(6_38_94/0.65)]">
+            <div className="absolute right-[4%] top-[6%] z-0 h-[78%] w-[62%] overflow-hidden rounded-b-[2rem] rounded-t-[999px] bg-mist shadow-[0_40px_80px_-40px_rgb(6_38_94/0.65)]">
               <Image
                 src={main.src}
                 alt=""
@@ -112,16 +111,24 @@ export function Hero() {
               />
             </div>
 
-            {/* foto redonda */}
-            <div className="float-slow absolute bottom-[10%] left-0 z-10 aspect-square w-[42%] overflow-hidden rounded-full border-[6px] border-ivory bg-mist shadow-[0_30px_60px_-30px_rgb(6_38_94/0.6)]">
-              <Image src={round.src} alt="" fill loading="eager" quality={75} sizes="(min-width:1024px) 20vw, 42vw" className="object-cover" style={{ objectPosition: "60% 50%" }} />
+            {/* viajante recortada, por cima da foto (como nas peças de campanha) */}
+            <div className="absolute bottom-0 right-[-6%] z-10 h-[104%] w-[88%]">
+              <Image
+                src="/images/pessoas/viajante.webp"
+                alt=""
+                fill
+                loading="eager"
+                quality={80}
+                sizes="(min-width:1024px) 42vw, 88vw"
+                className="fade-bottom object-contain object-bottom drop-shadow-[0_30px_40px_rgb(6_38_94/0.25)]"
+              />
             </div>
 
             {/* selo */}
             <Seal id="seal-hero" className="absolute left-[4%] top-[8%] z-10 w-[25%]" />
 
             {/* cartão de embarque */}
-            <div className="ticket absolute bottom-[-2%] right-[-1%] z-30 w-[64%] max-w-[19rem] p-4 sm:p-5">
+            <div className="ticket float-slow absolute bottom-[4%] left-0 z-30 w-[58%] max-w-[18rem] p-4 sm:p-5">
               <div className="flex items-center justify-between">
                 <p className="text-[0.625rem] font-extrabold uppercase tracking-[0.2em] text-royal sm:text-[0.6875rem]">Cartão de embarque</p>
                 <span className="rounded-full bg-abyss px-2 py-0.5 text-[0.625rem] font-bold tracking-wider text-white">GRG</span>
