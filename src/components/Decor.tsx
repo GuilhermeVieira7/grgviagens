@@ -23,7 +23,7 @@ export function Pin({ className = "" }: { className?: string }) {
 /** Selo circular com texto girando em volta de um avião. */
 export function Seal({
   id,
-  text = "AGÊNCIA CADASTUR • GRG VIAGENS • DESDE O PRIMEIRO CONTATO • ",
+  text = "AGÊNCIA CADASTUR • GRG VIAGENS • ",
   className = "",
   tone = "light",
 }: {
@@ -44,8 +44,10 @@ export function Seal({
         <defs>
           <path id={id} d="M100 100 m-74 0 a74 74 0 1 1 148 0 a74 74 0 1 1 -148 0" />
         </defs>
-        <text fill={fg} fontSize="15.5" fontWeight="700" letterSpacing="3.2" style={{ fontFamily: "var(--font-figtree)" }}>
-          <textPath href={`#${id}`}>{text}</textPath>
+        <text fill={fg} fontSize="15" fontWeight="700" style={{ fontFamily: "var(--font-figtree)" }}>
+          <textPath href={`#${id}`} textLength="462" lengthAdjust="spacing">
+            {text}
+          </textPath>
         </text>
       </svg>
       <div className="absolute inset-0 flex items-center justify-center">

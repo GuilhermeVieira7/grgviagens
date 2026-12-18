@@ -7,7 +7,7 @@ import { WhatsAppIcon } from "./WhatsAppIcon";
 export function Closing() {
   const handle = siteConfig.instagramUrl.replace(/\/+$/, "").split("/").pop();
   return (
-    <section id="encerramento" aria-labelledby="fim-title" className="lux-hero on-light relative overflow-hidden text-abyss">
+    <section id="encerramento" aria-labelledby="fim-title" className="lux-hero on-light relative overflow-hidden border-t border-abyss/10 text-abyss">
       <svg viewBox="0 0 1200 300" preserveAspectRatio="none" className="pointer-events-none absolute inset-x-0 top-10 h-48 w-full" fill="none" aria-hidden="true">
         <path className="dash-flow" d="M-20 240 C 240 60, 520 300, 760 140 S 1100 40, 1220 90" stroke="#0749b5" strokeWidth="2" strokeDasharray="3 11" strokeLinecap="round" opacity=".35" />
       </svg>

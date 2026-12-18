@@ -141,7 +141,7 @@ export function Hero() {
                   <p className="mt-1 text-[0.6875rem] text-ink/60">Você escolhe</p>
                 </div>
               </div>
-              <div className="ticket-cut mt-4 grid grid-cols-2 gap-2 pt-3 text-[0.6875rem]" style={{ ["--notch" as string]: "#f8f4ec" }}>
+              <div className="ticket-cut mt-4 grid grid-cols-2 gap-2 pt-3 text-[0.6875rem]" style={{ ["--notch" as string]: "transparent" }}>
                 <div>
                   <p className="font-bold uppercase tracking-wider text-ink/50">Passageiro</p>
                   <p className="font-bold text-abyss">Você</p>
