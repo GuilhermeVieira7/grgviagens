@@ -6,7 +6,7 @@
      abyss  #06265E  azul profundo: fundos imersivos, títulos sobre claro
      royal  #0749B5  azul royal: fundos de apoio, ações sobre claro
      lagoon #16DFE5  turquoise: ação e detalhe. Sempre com texto abyss por cima
-     paper  #F5F8FC  branco suave: fundos claros
+     paper  #F8F4EC  marfim: fundos claros (identidade institucional premium)
      ink    #10223E  texto sobre claro
    Tipografia
      Display: Bricolage Grotesque 800, tracking apertado (títulos)
@@ -24,12 +24,15 @@
   --color-deep: #041b45;
   --color-royal: #0749b5;
   --color-lagoon: #16dfe5;
-  --color-paper: #f5f8fc;
+  --color-paper: #f8f4ec;
+  --color-ivory: #f8f4ec;
+  --color-sand: #efe7d8;
   --color-ink: #10223e;
-  --color-mist: #d7e2f1;
+  --color-mist: #e3dccd;
 
   --font-display: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
   --font-sans: var(--font-figtree), ui-sans-serif, system-ui, sans-serif;
+  --font-script: var(--font-caveat), "Segoe Script", cursive;
 }
 
 :root {
@@ -833,4 +836,177 @@ select.field {
   min-height: 12rem;
   border-left: 5px solid var(--color-lagoon);
   background: var(--color-paper);
+}
+
+/* ==========================================================================
+   IDENTIDADE INSTITUCIONAL PREMIUM (dez/2026)
+   Fundo marfim com brilho suave, títulos em dois tons de azul, rota de voo
+   tracejada, cartão de embarque, selo giratório e faixa de destinos.
+   Todo movimento respeita prefers-reduced-motion.
+   ========================================================================== */
+.font-script {
+  font-family: var(--font-script);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0;
+}
+
+/* Abertura marfim */
+.lux-hero {
+  background:
+    radial-gradient(46rem 34rem at 88% 22%, rgb(22 223 229 / 0.16), transparent 62%),
+    radial-gradient(40rem 30rem at 4% 96%, rgb(7 73 181 / 0.1), transparent 64%),
+    linear-gradient(180deg, #fbf8f2, var(--color-ivory));
+}
+.lux-title {
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: 0.9;
+  text-wrap: balance;
+}
+
+/* Textura de papel (granulado) para fundos chapados */
+.grain {
+  position: relative;
+  isolation: isolate;
+}
+.grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.14;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Pôster em azul royal */
+.poster {
+  background:
+    radial-gradient(38rem 30rem at 50% 58%, rgb(22 223 229 / 0.28), transparent 64%),
+    radial-gradient(60rem 40rem at 50% 120%, rgb(4 27 69 / 0.7), transparent 60%),
+    linear-gradient(160deg, #0a56cf 0%, var(--color-royal) 45%, #063a94 100%);
+}
+
+/* Cartão de embarque */
+.ticket {
+  position: relative;
+  border-radius: 1.25rem;
+  background: #fff;
+  box-shadow:
+    0 1px 0 rgb(6 38 94 / 0.06),
+    0 30px 60px -28px rgb(6 38 94 / 0.55);
+}
+.ticket-cut {
+  position: relative;
+  border-top: 2px dashed var(--color-mist);
+}
+.ticket-cut::before,
+.ticket-cut::after {
+  content: "";
+  position: absolute;
+  top: -0.7rem;
+  width: 1.4rem;
+  height: 1.4rem;
+  border-radius: 999px;
+  background: var(--notch, var(--color-ivory));
+}
+.ticket-cut::before {
+  left: -0.7rem;
+}
+.ticket-cut::after {
+  right: -0.7rem;
+}
+
+/* Faixa de destinos */
+.marquee {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+}
+
+/* Faixa diagonal que fecha o rodapé (como nas peças de referência) */
+.stripe {
+  height: 10px;
+  background: repeating-linear-gradient(
+    112deg,
+    var(--color-royal) 0 90px,
+    #4d8ff0 90px 118px,
+    var(--color-royal) 118px 210px,
+    var(--color-lagoon) 210px 228px
+  );
+}
+
+/* Cartões da vitrine com cantos arredondados e sombra macia */
+.offer {
+  border-bottom: 0;
+  border-radius: 1.5rem;
+  overflow: hidden;
+  box-shadow:
+    0 1px 0 rgb(6 38 94 / 0.05),
+    0 26px 50px -34px rgb(6 38 94 / 0.5);
+  transition:
+    transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1),
+    box-shadow 0.4s;
+}
+.offer:hover {
+  transform: translateY(-4px);
+  box-shadow:
+    0 1px 0 rgb(6 38 94 / 0.05),
+    0 34px 60px -30px rgb(6 38 94 / 0.6);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .marquee-track {
+    animation: marquee 55s linear infinite;
+  }
+  .marquee:hover .marquee-track {
+    animation-play-state: paused;
+  }
+  .float {
+    animation: float 7s ease-in-out infinite;
+  }
+  .float-slow {
+    animation: float 9s ease-in-out -3s infinite;
+  }
+  .spin-slow {
+    animation: spin 28s linear infinite;
+    transform-origin: 50% 50%;
+  }
+  .dash-flow {
+    animation: dash 40s linear infinite;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .offer,
+  .offer:hover {
+    transition: none;
+    transform: none;
+  }
+}
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@keyframes float {
+  50% {
+    transform: translateY(-10px);
+  }
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes dash {
+  to {
+    stroke-dashoffset: -400;
+  }
 }

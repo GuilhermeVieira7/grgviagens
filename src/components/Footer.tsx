@@ -10,7 +10,7 @@ import { Year } from "./Year";
 
 /** Créditos só das fotos publicadas: abertura, vitrine e páginas de destino. */
 const creditKeys = Array.from(
-  new Set<PhotoKey>(["hero-noronha", ...showcase.map((s) => s.photo), ...destinations.map((d) => d.photo)]),
+  new Set<PhotoKey>(["hero-noronha", "gal-santorini", "gal-maldivas", ...showcase.map((s) => s.photo), ...destinations.map((d) => d.photo)]),
 );
 
 export function Footer() {
@@ -142,6 +142,35 @@ export function Footer() {
         <p className="wrap-wide py-6 text-sm text-white/70">
           © <Year /> {siteConfig.name}. Todos os direitos reservados.
         </p>
+      </div>
+
+      {/* Assinatura: a mesma faixa que fecha as peças da marca */}
+      <div className="on-light bg-ivory text-abyss">
+        <div className="stripe" aria-hidden="true" />
+        <div className="wrap-wide flex flex-col gap-3 py-5 sm:flex-row sm:items-center sm:justify-between">
+          {siteConfig.instagramUrl && (
+            <a
+              href={siteConfig.instagramUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-track="instagram_click"
+              data-track-local="assinatura"
+              className="inline-flex min-h-11 items-center gap-2.5 font-semibold hover:text-royal"
+            >
+              <span className="flex h-8 w-8 items-center justify-center rounded-full bg-royal text-white" aria-hidden="true">
+                <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2">
+                  <rect x="3" y="3" width="18" height="18" rx="5" />
+                  <circle cx="12" cy="12" r="4" />
+                  <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+                </svg>
+              </span>
+              @{siteConfig.instagramUrl.replace(/\/+$/, "").split("/").pop()}
+            </a>
+          )}
+          <a href={siteConfig.siteUrl} className="inline-flex min-h-11 items-center font-semibold tracking-wide hover:text-royal">
+            {siteConfig.siteUrl.replace(/^https?:\/\//, "www.").replace(/^www\.www\./, "www.")}
+          </a>
+        </div>
       </div>
     </footer>
   );

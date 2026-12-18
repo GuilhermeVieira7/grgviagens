@@ -77,20 +77,26 @@ export function Header() {
   return (
     <>
       <header
-        className={`on-dark fixed inset-x-0 top-0 z-40 h-[var(--header-h)] text-white transition-[background-color,box-shadow] duration-300 ${
-          scrolled || pathname !== "/" ? "bg-abyss shadow-[0_1px_0_rgb(255_255_255/0.08)]" : "header-over-photo"
+        className={`on-light fixed inset-x-0 top-0 z-40 h-[var(--header-h)] text-abyss transition-[background-color,box-shadow] duration-300 ${
+          scrolled || pathname !== "/"
+            ? "bg-ivory/90 shadow-[0_1px_0_rgb(6_38_94/0.08),0_12px_30px_-24px_rgb(6_38_94/0.4)] backdrop-blur-md"
+            : "bg-transparent"
         }`}
       >
         <div className="wrap-wide flex h-full items-center justify-between">
-          <Link prefetch={false} href="/" className="flex-none rounded-full" aria-label="GRG Viagens, agência de viagens: voltar ao início">
+          <Link prefetch={false} href="/" className="flex flex-none items-center gap-3 rounded-full" aria-label="GRG Viagens, agência de viagens: voltar ao início">
             <Image
               src="/brand/logo-256.png"
               alt=""
               width={56}
               height={56}
-              className="h-12 w-12 md:h-14 md:w-14"
+              className="h-11 w-11 md:h-12 md:w-12"
               loading="eager"
             />
+            <span className="leading-none" aria-hidden="true">
+              <span className="display block text-[1.25rem] tracking-[-0.03em] md:text-[1.375rem]">GRG Viagens</span>
+              <span className="mt-1 block text-[0.625rem] font-bold uppercase tracking-[0.22em] text-royal">Agência de turismo</span>
+            </span>
           </Link>
 
           <nav aria-label="Principal" className="hidden items-center gap-7 lg:flex xl:gap-9">
@@ -98,7 +104,7 @@ export function Header() {
               <Link prefetch={false}
                 key={l.href}
                 href={l.href}
-                className="inline-flex min-h-11 items-center text-base font-semibold text-white/90 underline-offset-8 transition-colors hover:text-lagoon hover:underline"
+                className="inline-flex min-h-11 items-center text-base font-semibold text-abyss/80 underline-offset-8 transition-colors hover:text-royal hover:underline"
               >
                 {l.label}
               </Link>
@@ -109,12 +115,12 @@ export function Header() {
               rel="noopener noreferrer"
               data-track="whatsapp_contato"
               data-track-local="cabecalho"
-              className="inline-flex min-h-11 items-center gap-2 border-l border-white/25 pl-7 text-base font-semibold text-white hover:text-lagoon"
+              className="inline-flex min-h-11 items-center gap-2 border-l border-abyss/15 pl-7 text-base font-semibold text-abyss hover:text-royal"
             >
               <WhatsAppIcon className="h-5 w-5" />
               WhatsApp
             </a>
-            <Link prefetch={false} href="/#planejador" data-track="header_planejar" className="btn btn-lagoon !min-h-11 !px-5 !py-2">
+            <Link prefetch={false} href="/#planejador" data-track="header_planejar" className="btn btn-royal !min-h-11 !px-5 !py-2">
               Planejar minha viagem
             </Link>
           </nav>

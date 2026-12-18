@@ -47,7 +47,7 @@ export function WhyGrg() {
 
         <aside
           aria-label="Dados da agência"
-          className="on-dark relative flex flex-col justify-between overflow-hidden bg-abyss p-8 text-white sm:p-10 lg:col-span-5 lg:order-1"
+          className="on-dark grain relative flex flex-col justify-between overflow-hidden rounded-[2rem] bg-abyss p-8 text-white sm:p-10 lg:col-span-5 lg:order-1"
         >
           <div className="about-lines absolute inset-0" aria-hidden="true" />
           <div className="relative">
