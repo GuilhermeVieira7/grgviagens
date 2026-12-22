@@ -210,7 +210,7 @@ export default async function DestinationPage({ params }: Props) {
         </div>
       </article>
 
-      <Planner defaultDestination={destinationLabel(d)} />
+      <Planner defaultDestination={destinationLabel(d)} whatsappMessage={whatsappMessage} />
       <JsonLd data={[destinationLd({ name: `${d.city}, ${d.country}`, description: d.intro, path: `/destinos/${d.slug}`, image: d.wide.src, country: d.country }), faqLd(d.faq)]} />
     </main>
   );

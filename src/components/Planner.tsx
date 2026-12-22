@@ -145,7 +145,14 @@ const ERROR_ORDER: [keyof FieldErrors, string][] = [
  * editar) a mensagem, que abre no WhatsApp oficial para ele mesmo enviar.
  * Nada é enviado pelo site e nenhum dado é guardado.
  */
-export function Planner({ defaultDestination = "" }: { defaultDestination?: string }) {
+export function Planner({
+  defaultDestination = "",
+  whatsappMessage,
+}: {
+  defaultDestination?: string;
+  /** Mensagem do link "Chame no WhatsApp" nas páginas com assunto próprio. */
+  whatsappMessage?: string;
+}) {
   const uid = useId();
   const [name, setName] = useState("");
   const [origin, setOrigin] = useState("");
@@ -355,7 +362,7 @@ export function Planner({ defaultDestination = "" }: { defaultDestination?: stri
             <p className="mt-8 text-white/80">
               Prefere conversar direto?{" "}
               <a
-                href={contactHref()}
+                href={contactHref(whatsappMessage)}
                 target="_blank"
                 rel="noopener noreferrer"
                 data-track="whatsapp_contato"

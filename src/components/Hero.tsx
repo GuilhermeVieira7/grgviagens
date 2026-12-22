@@ -24,7 +24,7 @@ export function Hero() {
         <div className="lg:col-span-6 xl:col-span-6">
           <p className="eyebrow text-royal">
             <span className="h-px w-8 bg-royal" aria-hidden="true" />
-            Agência de viagens em Parauapebas e região
+            Agência de viagens em Parauapebas
           </p>
           <h1
             id="hero-title"
