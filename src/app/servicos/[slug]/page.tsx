@@ -176,7 +176,7 @@ export default async function ServicePage({ params }: Props) {
         </div>
       </article>
 
-      <Planner />
+      <Planner whatsappMessage={whatsappMessage} />
       <JsonLd data={[serviceLd({ name: s.name, description: s.description, path }), faqLd(s.faq)]} />
     </main>
   );

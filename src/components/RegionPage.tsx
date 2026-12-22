@@ -107,7 +107,7 @@ export function RegionPage({ path, crumb, eyebrow, h1, intro, places, points, fa
           </section>
         </div>
       </article>
-      <Planner />
+      <Planner whatsappMessage={whatsappMessage} />
       <JsonLd data={faqLd(faq)} />
     </main>
   );
