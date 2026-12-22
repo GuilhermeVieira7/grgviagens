@@ -24,6 +24,7 @@ export default function NationalTrips() {
   return (
     <RegionPage
       path={path}
+      whatsappMessage="Olá, GRG! Vim pelo site e quero cotar uma viagem nacional."
       crumb="Viagens nacionais"
       eyebrow="Turismo no Brasil"
       h1="Viagens nacionais: conheça o Brasil"

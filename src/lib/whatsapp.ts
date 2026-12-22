@@ -187,6 +187,14 @@ export function whatsappDigits(): string | null {
   return /^55\d{10,11}$/.test(digits) ? digits : null;
 }
 
+/** Mensagem inicial dos botões de contato fora das páginas com assunto próprio. */
+export const DEFAULT_CONTACT_MESSAGE = "Olá, GRG! Vim pelo site e quero planejar uma viagem.";
+
+/** Link direto dos botões de contato, com uma mensagem que diz de onde a pessoa veio. */
+export function contactHref(message = DEFAULT_CONTACT_MESSAGE): string {
+  return whatsappHref(message) ?? siteConfig.instagramUrl;
+}
+
 /** Link do WhatsApp, ou null enquanto o número não estiver configurado. */
 export function whatsappHref(message: string): string | null {
   const digits = siteConfig.whatsappNumber.replace(/\D/g, "");

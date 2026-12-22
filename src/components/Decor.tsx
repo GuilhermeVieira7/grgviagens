@@ -20,10 +20,13 @@ export function Pin({ className = "" }: { className?: string }) {
   );
 }
 
-/** Selo circular com texto girando em volta de um avião. */
+/**
+ * Selo circular com texto girando em volta de um avião. Quem usa define a posição
+ * (relative ou absolute) em className. O texto é ajustado para fechar a volta.
+ */
 export function Seal({
   id,
-  text = "AGÊNCIA CADASTUR • GRG VIAGENS • DESDE O PRIMEIRO CONTATO • ",
+  text = "AGÊNCIA CADASTRADA • GRG VIAGENS • ",
   className = "",
   tone = "light",
 }: {
@@ -35,7 +38,7 @@ export function Seal({
   const bg = tone === "light" ? "#06265e" : "#ffffff";
   const fg = tone === "light" ? "#ffffff" : "#06265e";
   return (
-    <div className={`relative aspect-square ${className}`} aria-hidden="true">
+    <div className={`aspect-square ${className}`} aria-hidden="true">
       <svg viewBox="0 0 200 200" className="absolute inset-0 h-full w-full">
         <circle cx="100" cy="100" r="98" fill={bg} />
         <circle cx="100" cy="100" r="54" fill="none" stroke="#16dfe5" strokeWidth="1.5" strokeDasharray="2 5" />
@@ -44,8 +47,8 @@ export function Seal({
         <defs>
           <path id={id} d="M100 100 m-74 0 a74 74 0 1 1 148 0 a74 74 0 1 1 -148 0" />
         </defs>
-        <text fill={fg} fontSize="15.5" fontWeight="700" letterSpacing="3.2" style={{ fontFamily: "var(--font-figtree)" }}>
-          <textPath href={`#${id}`}>{text}</textPath>
+        <text fill={fg} fontSize="16" fontWeight="700" style={{ fontFamily: "var(--font-figtree)" }}>
+          <textPath href={`#${id}`} textLength="458" lengthAdjust="spacing">{text}</textPath>
         </text>
       </svg>
       <div className="absolute inset-0 flex items-center justify-center">

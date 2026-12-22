@@ -1,9 +1,9 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { siteConfig } from "@/config/site";
 import { Arrow } from "./Arrow";
 import { WhatsAppIcon } from "./WhatsAppIcon";
+import { contactHref } from "@/lib/whatsapp";
 
 
 /**
@@ -99,9 +99,13 @@ export function Dock() {
       </a>
       <a
         id="dock-whatsapp"
-        href={siteConfig.whatsappContactUrl}
+        href={contactHref()}
         target="_blank"
         rel="noopener noreferrer"
+        onClick={(e) => {
+          const message = document.getElementById("conteudo")?.dataset.whatsapp;
+          e.currentTarget.href = contactHref(message);
+        }}
         aria-label="Falar com a GRG no WhatsApp"
         data-track="whatsapp_contato"
         data-track-local="botao_flutuante"

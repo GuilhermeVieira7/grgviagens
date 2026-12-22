@@ -2,6 +2,7 @@ import { siteConfig } from "@/config/site";
 import { Arrow } from "./Arrow";
 import { Plane, Seal } from "./Decor";
 import { WhatsAppIcon } from "./WhatsAppIcon";
+import { contactHref } from "@/lib/whatsapp";
 
 /** Chamada final: os dois caminhos de atendimento e um convite discreto ao Instagram. */
 export function Closing() {
@@ -20,7 +21,7 @@ export function Closing() {
           </h2>
         </div>
         <div className="lg:col-span-5">
-          <Seal id="seal-final" className="mb-8 w-28 sm:w-32" />
+          <Seal id="seal-final" className="relative mb-8 w-28 sm:w-32" />
           <p className="lead max-w-[28rem] text-ink/80">
             Conte a viagem que você quer viver pelo formulário ou chame a equipe da GRG no WhatsApp.
           </p>
@@ -29,7 +30,7 @@ export function Closing() {
               Planejar minha viagem <Arrow />
             </a>
             <a
-              href={siteConfig.whatsappContactUrl}
+              href={contactHref()}
               target="_blank"
               rel="noopener noreferrer"
               data-track="whatsapp_contato"

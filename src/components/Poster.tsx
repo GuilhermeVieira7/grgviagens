@@ -1,9 +1,9 @@
 import Image from "next/image";
-import { siteConfig } from "@/config/site";
 import { photos } from "@/content/photos";
 import { Arrow } from "./Arrow";
 import { Plane, Swoosh } from "./Decor";
 import { WhatsAppIcon } from "./WhatsAppIcon";
+import { contactHref } from "@/lib/whatsapp";
 
 /**
  * Pôster em azul royal, no espírito das peças de campanha: pergunta grande,
@@ -51,7 +51,7 @@ export function Poster() {
                 Planejar minha viagem <Arrow />
               </a>
               <a
-                href={siteConfig.whatsappContactUrl}
+                href={contactHref()}
                 target="_blank"
                 rel="noopener noreferrer"
                 data-track="whatsapp_contato"

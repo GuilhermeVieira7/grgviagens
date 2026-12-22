@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useCallback, useEffect, useId, useRef, useState, useSyncExternalStore } from "react";
 import { siteConfig } from "@/config/site";
 import type { SelectionContext } from "@/content/offers";
@@ -8,6 +9,7 @@ import { track } from "@/lib/analytics";
 import { DESTINATION_EVENT } from "@/lib/planner-bus";
 import {
   buildMessage,
+  contactHref,
   serviceChoiceLabels,
   todayISO,
   validateRequest,
@@ -353,7 +355,7 @@ export function Planner({ defaultDestination = "" }: { defaultDestination?: stri
             <p className="mt-8 text-white/80">
               Prefere conversar direto?{" "}
               <a
-                href={siteConfig.whatsappContactUrl}
+                href={contactHref()}
                 target="_blank"
                 rel="noopener noreferrer"
                 data-track="whatsapp_contato"
@@ -766,7 +768,11 @@ export function Planner({ defaultDestination = "" }: { defaultDestination?: stri
                     Revisar minha mensagem <Arrow />
                   </button>
                   <p className="mt-3 text-center text-sm text-ink/75">
-                    No próximo passo você confere o texto e abre o WhatsApp da GRG para enviar.
+                    No próximo passo você confere o texto e abre o WhatsApp da GRG para enviar. Veja a{" "}
+                    <Link prefetch={false} href="/privacidade" className="underline underline-offset-2 hover:text-royal">
+                      política de privacidade
+                    </Link>
+                    .
                   </p>
                 </div>
               </form>

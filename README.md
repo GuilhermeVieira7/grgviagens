@@ -15,6 +15,8 @@ npm run lint
 - `/servicos` e `/servicos/[slug]`: uma página por serviço (passagens aéreas, hospedagem, pacotes, passeios e ingressos, aluguel de veículos, assessoria para passaporte, check-in)
 - `/destinos` e `/destinos/[slug]`: guia de cada destino (Gramado, Maceió, Cancún, Paris, Lisboa, Buenos Aires) com o planejador já preenchido
 - `/viagens-nacionais` e `/viagens-internacionais`: páginas de turismo no Brasil e no exterior
+- `/agencia-de-viagens-parauapebas`: página local (Parauapebas e região de Carajás)
+- `/privacidade`: política de privacidade (revisar com um advogado)
 - `/dicas` e `/dicas/[slug]`: 11 guias de viagem (como planejar, agência vale a pena?, primeira viagem internacional, lua de mel, escolher destino de férias, viajar em família, pacotes, passagens, hospedagem, primeira viagem de avião, durante o voo)
 - `/sitemap.xml`, `/robots.txt` e página 404 (sem indexar) gerados automaticamente
 
@@ -25,7 +27,6 @@ Tudo em [src/config/site.ts](src/config/site.ts). Cada valor também aceita vari
 | Item | Valor atual | Variável |
 | --- | --- | --- |
 | WhatsApp (mensagem do planejador) | `5594999099386` | `NEXT_PUBLIC_WHATSAPP_NUMBER` |
-| WhatsApp (botões de contato) | `https://wa.link/fj7dxp` | `NEXT_PUBLIC_WHATSAPP_CONTACT_URL` |
 | Instagram | `https://www.instagram.com/grgviagens` | `NEXT_PUBLIC_INSTAGRAM_URL` |
 | Domínio (canonical, sitemap, Open Graph) | `https://grgviagens.com.br` | `NEXT_PUBLIC_SITE_URL` |
 | Cadastur | `69.217.621/0001-28` (confirmado pela GRG em nov/2026) | `NEXT_PUBLIC_CADASTUR` |
@@ -37,7 +38,7 @@ Tudo em [src/config/site.ts](src/config/site.ts). Cada valor também aceita vari
 
 Se o número do WhatsApp ficar vazio ou inválido, o planejador não gera link: o visitante vê e copia a mensagem.
 
-> **Contatos:** o formulário abre `wa.me/5594999099386`; os botões "Conversar no WhatsApp" usam o link curto `wa.link/fj7dxp`. Os dois devem apontar para o mesmo número, mas o destino do link curto não pôde ser conferido automaticamente. Confirme abrindo-o; se for o mesmo número, dá para trocar por `https://wa.me/5594999099386` e eliminar o intermediário.
+> **Contatos:** todos os botões abrem `wa.me/5594999099386` com uma mensagem que cita a página de origem (`contactHref` em `src/lib/whatsapp.ts`; o botão flutuante lê `data-whatsapp` do `<main>`).
 
 ## Vitrine de ofertas
 
@@ -50,7 +51,7 @@ O arquivo tem um modelo comentado. Nunca reaproveite valores de artes antigas. A
 
 ## Analytics (sem cookies, opcional)
 
-Sem configuração, **nada é carregado nem enviado** (a Vercel Analytics e o Speed Insights continuam como estavam). Ao configurar Plausible ou Umami, o site registra: `hero_planejar`, `header_planejar`, `oferta_selecionada` (id do item e tipo), `vitrine_outro_destino`, `cotacao_personalizar` (abriu a área opcional), `form_submit_valido` (chegou à revisão; leva só o id da oferta, se houver), `whatsapp_abrir`, `mensagem_copiada`, `whatsapp_contato` (com o local do botão), `instagram_click`, `guia_aberto`, `destino_cotar` e `guia_planejar`. **Nenhum evento leva nome, origem, datas ou qualquer dado digitado no formulário.** Para rastrear um novo botão, basta `data-track="nome"` nele.
+Os eventos vão para a Vercel Analytics (eventos personalizados dependem do plano da Vercel). Ao configurar Plausible ou Umami, o site registra: `hero_planejar`, `header_planejar`, `oferta_selecionada` (id do item e tipo), `vitrine_outro_destino`, `cotacao_personalizar` (abriu a área opcional), `form_submit_valido` (chegou à revisão; leva só o id da oferta, se houver), `whatsapp_abrir`, `mensagem_copiada`, `whatsapp_contato` (com o local do botão), `instagram_click`, `guia_aberto`, `destino_cotar` e `guia_planejar`. **Nenhum evento leva nome, origem, datas ou qualquer dado digitado no formulário.** Para rastrear um novo botão, basta `data-track="nome"` nele.
 
 ## SEO
 
@@ -63,7 +64,7 @@ Tudo o que o código pode fazer por SEO já está feito e é verificado automati
 - **`www.grgviagens.com.br` redireciona (308) para `grgviagens.com.br`**, mantendo o caminho. Configurado em `next.config.ts`.
 - **Prévia ao compartilhar o link** (WhatsApp, Facebook, Instagram, LinkedIn): imagem 1200×630 com a logo da GRG em destaque (`public/images/og.jpg`, 79 KB) e título/descrição do site. Ícone para iPhone em `src/app/apple-icon.png`. Se uma prévia antiga aparecer, é cache: o WhatsApp guarda por um tempo; para forçar, compartilhe o link com `?v=2` no final.
 - **Palavras e sinônimos de busca** (viagem, viagens, viajar, turismo, agência de viagens, pacotes, destinos, primeira viagem, lua de mel, férias…) estão no texto visível, nos títulos, nas descrições, nos guias e nas páginas de viagens nacionais/internacionais.
-- Desempenho: Core Web Vitals no verde (CLS 0, LCP real ~0,4 s); Lighthouse SEO 100.
+- Desempenho: Core Web Vitals no verde (CLS 0, LCP ~0,4 s no computador; confira o celular no PageSpeed); Lighthouse SEO 100.
 
 O que precisa ser feito **fora do código** (a parte que mais pesa para aparecer bem no Google):
 
@@ -112,4 +113,3 @@ Expectativa realista: termos genéricos como "viagens" ou "hotéis" são disputa
 
 A abertura usa a Praia do Leão (Fernando de Noronha, 3200×2000, CC BY-SA 3.0), com enquadramento próprio para celular e desktop em `globals.css` (`.hero-img`). A vitrine usa as fotos 4:5 dos destinos; as páginas de destino usam fontes maiores, com `sizes` calculado pela largura realmente renderizada (com `object-cover` a foto aparece maior que o quadro). O Next serve AVIF/WebP no tamanho certo para cada tela.
 
-As fotos `gal-*` e `inspira-*` em `public/images/fotos/` não são mais exibidas (e por isso saíram dos créditos). Ficaram no repositório para reaproveitamento; podem ser apagadas.

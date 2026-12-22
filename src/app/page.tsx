@@ -19,7 +19,7 @@ export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 /**
  * Página inicial, na ordem de decisão: abertura → faixa de destinos → benefícios → vitrine →
- * por que a GRG → pôster → cotação → serviços → como funciona → dúvidas → chamada final.
+ * cotação → por que a GRG → pôster → serviços → como funciona → dúvidas → chamada final.
  * Depoimentos só aparecem quando houver depoimentos reais em content/testimonials.ts.
  */
 export default function Home() {
@@ -29,10 +29,10 @@ export default function Home() {
       <Marquee />
       <Benefits />
       <Offers />
+      <Planner />
       <WhyGrg />
       <Poster />
       <Testimonials />
-      <Planner />
       <Services />
       <HowItWorks />
       <Faq />

@@ -4,8 +4,9 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { navLinks, siteConfig } from "@/config/site";
+import { navLinks } from "@/config/site";
 import { WhatsAppIcon } from "./WhatsAppIcon";
+import { contactHref } from "@/lib/whatsapp";
 
 const FOCUSABLE = 'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
@@ -99,7 +100,7 @@ export function Header() {
             </span>
           </Link>
 
-          <nav aria-label="Principal" className="hidden items-center gap-7 lg:flex xl:gap-9">
+          <nav aria-label="Principal" className="hidden items-center gap-5 pl-6 lg:flex xl:gap-9">
             {navLinks.map((l) => (
               <Link prefetch={false}
                 key={l.href}
@@ -110,15 +111,15 @@ export function Header() {
               </Link>
             ))}
             <a
-              href={siteConfig.whatsappContactUrl}
+              href={contactHref()}
               target="_blank"
               rel="noopener noreferrer"
               data-track="whatsapp_contato"
               data-track-local="cabecalho"
-              className="inline-flex min-h-11 items-center gap-2 border-l border-abyss/15 pl-7 text-base font-semibold text-abyss hover:text-royal"
+              className="inline-flex min-h-11 items-center gap-2 border-l border-abyss/15 pl-5 xl:pl-7 text-base font-semibold text-abyss hover:text-royal"
             >
               <WhatsAppIcon className="h-5 w-5" />
-              WhatsApp
+              <span className="max-xl:sr-only">WhatsApp</span>
             </a>
             <Link prefetch={false} href="/#planejador" data-track="header_planejar" className="btn btn-royal !min-h-11 !px-5 !py-2">
               Planejar minha viagem
@@ -185,7 +186,7 @@ export function Header() {
               Planejar minha viagem
             </Link>
             <a
-              href={siteConfig.whatsappContactUrl}
+              href={contactHref()}
               target="_blank"
               rel="noopener noreferrer"
               data-track="whatsapp_contato"

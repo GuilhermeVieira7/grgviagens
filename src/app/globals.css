@@ -892,7 +892,7 @@ select.field {
 
 /* Cartão de embarque */
 .ticket {
-  position: relative;
+  /* a posição vem das classes do componente */
   border-radius: 1.25rem;
   background: #fff;
   box-shadow:
@@ -979,8 +979,11 @@ select.field {
     animation: spin 28s linear infinite;
     transform-origin: 50% 50%;
   }
-  .dash-flow {
-    animation: dash 40s linear infinite;
+  /* repinta a cada quadro: só em telas grandes */
+  @media (min-width: 1024px) {
+    .dash-flow {
+      animation: dash 40s linear infinite;
+    }
   }
 }
 @media (prefers-reduced-motion: reduce) {

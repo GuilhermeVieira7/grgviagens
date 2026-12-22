@@ -6,6 +6,7 @@ import { destinations, photoLabels } from "@/content/places";
 import { photos, type PhotoKey } from "@/content/photos";
 import { guides } from "@/content/guides";
 import { formatPhone } from "@/lib/format";
+import { contactHref } from "@/lib/whatsapp";
 import { Year } from "./Year";
 
 /** Créditos só das fotos publicadas: abertura, vitrine e páginas de destino. */
@@ -14,7 +15,7 @@ const creditKeys = Array.from(
 );
 
 export function Footer() {
-  const wa = siteConfig.whatsappContactUrl;
+  const wa = contactHref();
   return (
     <footer className="on-dark bg-deep text-white">
       <div className="wrap-wide grid gap-12 py-16 lg:grid-cols-12 lg:py-20">
@@ -132,16 +133,24 @@ export function Footer() {
 
       <div className="border-t border-white/15">
         <p className="wrap-wide max-w-[64rem] py-8 text-sm leading-relaxed text-white/65">
-          A GRG Viagens é uma agência de viagens e turismo que ajuda você a planejar viagens nacionais e internacionais:
-          passagens aéreas, hotéis e hospedagem, pacotes de viagem, passeios, ingressos, aluguel de carro e assessoria
-          para passaporte. Para férias em família, lua de mel, primeira viagem ou feriado prolongado, conte seus planos e
-          receba uma cotação personalizada.
+          A GRG Viagens atende Parauapebas, a região de Carajás e viajantes de outras cidades, com planejamento de viagens
+          nacionais e internacionais: passagens, hospedagem, pacotes, passeios, locação de veículos e assessoria para
+          passaporte.
         </p>
       </div>
       <div className="border-t border-white/15">
-        <p className="wrap-wide py-6 text-sm text-white/70">
-          © <Year /> {siteConfig.name}. Todos os direitos reservados.
-        </p>
+        <div className="wrap-wide flex flex-col gap-x-8 gap-y-1 py-5 text-sm text-white/70 sm:flex-row sm:items-center sm:justify-between">
+          <p>
+            © <Year /> {siteConfig.name}. Todos os direitos reservados.
+          </p>
+          <Link
+            prefetch={false}
+            href="/privacidade"
+            className="inline-flex min-h-11 items-center underline underline-offset-4 hover:text-lagoon"
+          >
+            Política de privacidade
+          </Link>
+        </div>
       </div>
 
       {/* Assinatura: a mesma faixa que fecha as peças da marca */}

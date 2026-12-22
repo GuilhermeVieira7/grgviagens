@@ -6,10 +6,10 @@ import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { JsonLd } from "@/components/JsonLd";
 import { Planner } from "@/components/Planner";
 import { ServiceIcon } from "@/components/ServiceIcon";
-import { siteConfig } from "@/config/site";
 import { guideBySlug } from "@/content/guides";
 import { servicePageBySlug, servicePages } from "@/content/services";
 import { abs, faqLd, serviceLd } from "@/lib/seo";
+import { contactHref } from "@/lib/whatsapp";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -44,11 +44,12 @@ export default async function ServicePage({ params }: Props) {
   const s = servicePageBySlug(slug);
   if (!s) notFound();
   const path = `/servicos/${s.slug}`;
+  const whatsappMessage = `Olá, GRG! Vim pelo site e quero saber mais sobre: ${s.name}.`;
   const related = (s.related ?? []).map((r) => guideBySlug(r)).filter((g) => !!g);
   const others = servicePages.filter((o) => o.slug !== s.slug);
 
   return (
-    <main id="conteudo">
+    <main id="conteudo" data-whatsapp={whatsappMessage}>
       <article className="bg-paper pt-[calc(var(--header-h)+1.5rem)]">
         <div className="wrap pb-16 lg:pb-24">
           <Breadcrumbs items={[{ name: "Serviços", path: "/servicos" }, { name: s.name, path }]} />
@@ -68,7 +69,7 @@ export default async function ServicePage({ params }: Props) {
               Pedir minha cotação <Arrow />
             </a>
             <a
-              href={siteConfig.whatsappContactUrl}
+              href={contactHref(whatsappMessage)}
               target="_blank"
               rel="noopener noreferrer"
               className="btn btn-outline-dark"
