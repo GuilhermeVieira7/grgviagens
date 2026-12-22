@@ -6,6 +6,9 @@ export const abs = (path = "/") => `${siteConfig.siteUrl}${path === "/" ? "" : p
 /** Data de publicação dos guias e páginas de conteúdo (ISO). */
 export const CONTENT_DATE = "2026-09-20";
 
+/** Última revisão real das demais páginas (sitemap). Atualize ao mudar o conteúdo. */
+export const SITE_UPDATED = "2026-12-22";
+
 const agencyId = () => `${siteConfig.siteUrl}/#agencia`;
 
 export function agencyLd() {
@@ -18,18 +21,26 @@ export function agencyLd() {
     logo: abs("/brand/logo-512.png"),
     image: abs("/images/og.jpg"),
     description:
-      "Agência de viagens e turismo: passagens aéreas, hotéis e hospedagem, pacotes de viagem, passeios, ingressos, aluguel de veículos, assessoria para passaporte e check-in assistido. Viagens nacionais e internacionais, viagem em família, lua de mel e primeira viagem.",
+      "Agência de viagens que atende Parauapebas e a região de Carajás: passagens aéreas, hotéis e hospedagem, pacotes de viagem, passeios, ingressos, aluguel de veículos, assessoria para passaporte e check-in assistido. Viagens nacionais e internacionais, viagem em família, lua de mel e primeira viagem.",
     telephone: `+${siteConfig.whatsappNumber}`,
     sameAs: [siteConfig.instagramUrl],
     ...(siteConfig.cnpj ? { taxID: siteConfig.cnpj } : {}),
     ...(siteConfig.legalName ? { legalName: siteConfig.legalName } : {}),
     ...(siteConfig.email ? { email: siteConfig.email } : {}),
+    areaServed: [
+      ...siteConfig.areaServed.map((name) => ({
+        "@type": "City",
+        name,
+        containedInPlace: { "@type": "State", name: "Pará" },
+      })),
+      { "@type": "Country", name: "Brasil" },
+    ],
     contactPoint: {
       "@type": "ContactPoint",
       contactType: "customer service",
       telephone: `+${siteConfig.whatsappNumber}`,
       availableLanguage: ["pt-BR"],
-      url: siteConfig.whatsappContactUrl,
+      url: `https://wa.me/${siteConfig.whatsappNumber}`,
     },
     knowsAbout: ["agência de viagens", "turismo", "viagens nacionais", "viagens internacionais", "passagens aéreas", "hotéis e hospedagem", "pacotes de viagem", "passeios e ingressos", "aluguel de veículos", "passaporte", "viagem em família", "lua de mel", "primeira viagem"],
   };

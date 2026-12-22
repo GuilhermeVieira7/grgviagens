@@ -1,6 +1,9 @@
+import { track as vercelTrack } from "@vercel/analytics";
+
 /**
- * Eventos de conversão, sem cookies. Só enviam algo se o Plausible ou o Umami
- * estiverem configurados (ver src/config/site.ts); caso contrário são no-ops.
+ * Eventos de conversão, sem cookies. Vão para a Vercel Analytics (eventos
+ * personalizados dependem do plano da Vercel) e, se configurados em
+ * src/config/site.ts, também para o Plausible ou o Umami.
  */
 type Props = Record<string, string | number | boolean>;
 
@@ -14,6 +17,7 @@ declare global {
 export function track(event: string, props?: Props) {
   if (typeof window === "undefined") return;
   try {
+    vercelTrack(event, props);
     window.plausible?.(event, props ? { props } : undefined);
     window.umami?.track(event, props);
   } catch {

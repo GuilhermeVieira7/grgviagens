@@ -4,10 +4,10 @@ import { Arrow } from "./Arrow";
 import { Breadcrumbs } from "./Breadcrumbs";
 import { JsonLd } from "./JsonLd";
 import { Planner } from "./Planner";
-import { siteConfig } from "@/config/site";
 import { photos } from "@/content/photos";
 import type { Place } from "@/content/places";
 import { faqLd } from "@/lib/seo";
+import { contactHref } from "@/lib/whatsapp";
 
 type Props = {
   path: string;
@@ -18,12 +18,14 @@ type Props = {
   places: Place[];
   points: { title: string; text: string }[];
   faq: { q: string; a: string }[];
+  /** Mensagem inicial do WhatsApp nesta página. */
+  whatsappMessage: string;
 };
 
 /** Página de intenção (ex.: viagens nacionais / internacionais): texto, destinos e perguntas. */
-export function RegionPage({ path, crumb, eyebrow, h1, intro, places, points, faq }: Props) {
+export function RegionPage({ path, crumb, eyebrow, h1, intro, places, points, faq, whatsappMessage }: Props) {
   return (
-    <main id="conteudo">
+    <main id="conteudo" data-whatsapp={whatsappMessage}>
       <article className="bg-paper pt-[calc(var(--header-h)+1.5rem)]">
         <div className="wrap-wide pb-16 lg:pb-24">
           <Breadcrumbs items={[{ name: crumb, path }]} />
@@ -35,7 +37,7 @@ export function RegionPage({ path, crumb, eyebrow, h1, intro, places, points, fa
               Pedir minha cotação <Arrow />
             </a>
             <a
-              href={siteConfig.whatsappContactUrl}
+              href={contactHref(whatsappMessage)}
               target="_blank"
               rel="noopener noreferrer"
               className="btn btn-outline-dark"

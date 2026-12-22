@@ -6,11 +6,11 @@ import { Arrow } from "@/components/Arrow";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { JsonLd } from "@/components/JsonLd";
 import { Planner } from "@/components/Planner";
-import { siteConfig } from "@/config/site";
 import { services } from "@/content/text";
 import { destinationLabel, destinations, placeBySlug } from "@/content/places";
 import { photos } from "@/content/photos";
-import { abs, destinationLd } from "@/lib/seo";
+import { abs, destinationLd, faqLd } from "@/lib/seo";
+import { contactHref } from "@/lib/whatsapp";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -44,11 +44,12 @@ export default async function DestinationPage({ params }: Props) {
   const { slug } = await params;
   const d = placeBySlug(slug);
   if (!d) notFound();
+  const whatsappMessage = `Olá, GRG! Vi a página de ${d.city} no site e quero uma cotação.`;
   const credit = photos[d.photo].credit;
   const others = destinations.filter((o) => o.slug !== d.slug).slice(0, 3);
 
   return (
-    <main id="conteudo">
+    <main id="conteudo" data-whatsapp={whatsappMessage}>
       <article className="bg-paper pt-[calc(var(--header-h)+2rem)]">
         <div className="wrap-wide pb-14 lg:pb-20">
           <Breadcrumbs items={[{ name: "Destinos", path: "/destinos" }, { name: d.city, path: `/destinos/${d.slug}` }]} />
@@ -65,7 +66,7 @@ export default async function DestinationPage({ params }: Props) {
                   Quero cotar {d.city} <Arrow />
                 </a>
                 <a
-                  href={siteConfig.whatsappContactUrl}
+                  href={contactHref(whatsappMessage)}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="btn btn-outline-dark"
@@ -144,6 +145,38 @@ export default async function DestinationPage({ params }: Props) {
             </aside>
           </div>
 
+          <section aria-labelledby="planejar" className="mt-16 lg:mt-24">
+            <h2 id="planejar" className="h-section text-[clamp(1.875rem,3.6vw,3rem)] text-abyss">
+              Como planejar a viagem para {d.city}
+            </h2>
+            <dl className="mt-8 grid gap-8 border-t-2 border-abyss pt-8 md:grid-cols-3 md:gap-10">
+              {[
+                { t: "Melhor época", x: d.plan.bestTime },
+                { t: "Quantos dias ficar", x: d.plan.stay },
+                { t: "Como chegar", x: d.plan.gettingThere },
+              ].map((i) => (
+                <div key={i.t}>
+                  <dt className="display text-2xl text-abyss">{i.t}</dt>
+                  <dd className="mt-3 text-ink/90">{i.x}</dd>
+                </div>
+              ))}
+            </dl>
+          </section>
+
+          <section aria-labelledby="duvidas-destino" className="mt-16 max-w-[48rem] lg:mt-24">
+            <h2 id="duvidas-destino" className="display text-[clamp(1.75rem,3vw,2.5rem)] text-abyss">
+              Dúvidas sobre {d.city}
+            </h2>
+            <dl className="mt-6 border-t border-mist">
+              {d.faq.map((f) => (
+                <div key={f.q} className="border-b border-mist py-5">
+                  <dt className="text-lg font-bold text-abyss">{f.q}</dt>
+                  <dd className="mt-2 text-ink/90">{f.a}</dd>
+                </div>
+              ))}
+            </dl>
+          </section>
+
           <section aria-labelledby="outros" className="mt-16 lg:mt-24">
             <h2 id="outros" className="display text-[clamp(1.5rem,2.4vw,2rem)] text-abyss">
               Outros destinos para explorar
@@ -178,7 +211,7 @@ export default async function DestinationPage({ params }: Props) {
       </article>
 
       <Planner defaultDestination={destinationLabel(d)} />
-      <JsonLd data={destinationLd({ name: `${d.city}, ${d.country}`, description: d.intro, path: `/destinos/${d.slug}`, image: d.wide.src, country: d.country })} />
+      <JsonLd data={[destinationLd({ name: `${d.city}, ${d.country}`, description: d.intro, path: `/destinos/${d.slug}`, image: d.wide.src, country: d.country }), faqLd(d.faq)]} />
     </main>
   );
 }

@@ -19,6 +19,8 @@ const bricolage = Bricolage_Grotesque({
 });
 
 const caveat = Caveat({
+  // decorativa: não disputa banda com o texto da abertura
+  preload: false,
   subsets: ["latin"],
   variable: "--font-caveat",
   display: "swap",
@@ -30,9 +32,9 @@ const figtree = Figtree({
   display: "swap",
 });
 
-const title = "GRG Viagens: agência de viagens e turismo, pacotes e passagens";
+const title = "GRG Viagens: agência de viagens em Parauapebas, PA";
 const description =
-  "Agência de viagens e turismo cadastrada no Cadastur: passagens aéreas, hospedagem, pacotes personalizados, passeios, ingressos e locação de veículos. Peça sua cotação pelo WhatsApp.";
+  "Agência de viagens cadastrada no Cadastur que atende Parauapebas e região. Passagens, hospedagem e pacotes personalizados. Peça sua cotação pelo WhatsApp.";
 
 export const metadata: Metadata = {
   // Domínio oficial em src/config/site.ts (ou NEXT_PUBLIC_SITE_URL)
@@ -40,21 +42,6 @@ export const metadata: Metadata = {
   title: { default: title, template: "%s | GRG Viagens" },
   description,
   applicationName: "GRG Viagens",
-  keywords: [
-    // agência e serviços
-    "agência de viagens", "agência de viagem", "agência de turismo", "agência de viagens e turismo", "consultoria de viagens", "planejamento de viagem",
-    // viagens e turismo
-    "viagens", "viagem", "viajar", "turismo", "turismo nacional", "turismo internacional", "viagens nacionais", "viagens internacionais", "roteiros de viagem",
-    // perfis
-    "primeira viagem", "primeira viagem de avião", "primeira viagem internacional", "viajar em família", "viagem com crianças", "viagem em casal", "lua de mel", "viagem romântica", "férias", "feriado prolongado",
-    // destinos e pacotes
-    "destinos", "destinos nacionais", "destinos internacionais", "pacotes", "pacotes de viagem", "pacotes turísticos", "pacote personalizado", "pacote para Gramado", "pacote para Maceió", "pacote para Cancún", "pacote para Paris", "pacote para Lisboa",
-    // passagens, hospedagem, passeios
-    "passagens aéreas", "passagem aérea", "passagens", "voos", "hotéis", "hotel", "hospedagem", "resorts", "passeios", "ingressos", "atrações turísticas",
-    // outros serviços
-    "aluguel de carro", "locação de veículos", "passaporte", "assessoria de passaporte", "check-in", "cotação de viagem", "orçamento de viagem",
-    "GRG Viagens",
-  ],
   authors: [{ name: "GRG Viagens" }],
   creator: "GRG Viagens",
   publisher: "GRG Viagens",
@@ -82,7 +69,8 @@ export const metadata: Metadata = {
       },
     ],
   },
-  twitter: { card: "summary_large_image", title, description, images: ["/images/og.jpg"] },
+  // Só o formato: título, descrição e imagem vêm do Open Graph de cada página
+  twitter: { card: "summary_large_image" },
 };
 
 export const viewport: Viewport = {

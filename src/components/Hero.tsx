@@ -1,9 +1,9 @@
 import Image from "next/image";
-import { siteConfig } from "@/config/site";
 import { photos } from "@/content/photos";
 import { Arrow } from "./Arrow";
 import { Pin, Plane, ScriptArrow, Seal } from "./Decor";
 import { WhatsAppIcon } from "./WhatsAppIcon";
+import { contactHref } from "@/lib/whatsapp";
 
 /**
  * Abertura institucional: fundo marfim, título enorme em dois tons de azul e uma
@@ -22,24 +22,25 @@ export function Hero() {
       <div className="wrap-wide grid items-center gap-12 pb-16 lg:grid-cols-12 lg:gap-10 lg:pb-24">
         {/* Texto */}
         <div className="lg:col-span-6 xl:col-span-6">
-          <p className="rise eyebrow text-royal">
+          <p className="eyebrow text-royal">
             <span className="h-px w-8 bg-royal" aria-hidden="true" />
-            Agência de viagens e turismo
+            Agência de viagens em Parauapebas e região
           </p>
           <h1
             id="hero-title"
-            className="rise lux-title mt-6 text-[clamp(3.25rem,1.6rem+7.2vw,7.25rem)]"
-            style={{ ["--d" as string]: ".08s" }}
+            className="lux-title mt-6 text-[clamp(3.25rem,1.6rem+7.2vw,7.25rem)] lg:text-[clamp(4.5rem,6.9vw,7.25rem)]"
           >
             <span className="block text-royal">Viaje mais.</span>
-            <span className="block">Preocupe-se menos.</span>
+            <span className="block">
+              <span className="whitespace-nowrap">Preocupe-se</span> menos.
+            </span>
           </h1>
-          <p className="rise lead mt-7 max-w-[32rem] text-ink/80" style={{ ["--d" as string]: ".16s" }}>
+          <p className="lead mt-7 max-w-[32rem] text-ink/80">
             Passagens, hospedagens e pacotes personalizados. A GRG cuida de cada detalhe do planejamento para você
             só pensar em aproveitar.
           </p>
 
-          <div className="rise mt-9" style={{ ["--d" as string]: ".24s" }}>
+          <div className="mt-9">
             <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
               <a
                 id="hero-cta"
@@ -50,7 +51,7 @@ export function Hero() {
                 Planejar minha viagem <Arrow />
               </a>
               <a
-                href={siteConfig.whatsappContactUrl}
+                href={contactHref()}
                 target="_blank"
                 rel="noopener noreferrer"
                 data-track="whatsapp_contato"
@@ -61,13 +62,13 @@ export function Hero() {
                 Conversar no WhatsApp
               </a>
             </div>
-            <div className="mt-2 flex items-start gap-2 pl-4 text-royal" aria-hidden="true">
+            <div className="rise mt-2 flex items-start gap-2 pl-4 text-royal" aria-hidden="true">
               <ScriptArrow className="h-12 w-14 flex-none -scale-y-100" />
               <span className="font-script mt-6 -rotate-3 text-[1.75rem] sm:text-[2rem]">Relaxa, a gente cuida disso</span>
             </div>
           </div>
 
-          <ul className="rise mt-8 flex flex-wrap gap-x-6 gap-y-2 border-t border-abyss/10 pt-6 text-[0.9375rem] font-semibold text-abyss/80" style={{ ["--d" as string]: ".32s" }}>
+          <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-2 border-t border-abyss/10 pt-6 text-[0.9375rem] font-semibold text-abyss/80">
             {["Agência cadastrada no Cadastur", "Atendimento humano", "Nacionais e internacionais"].map((t) => (
               <li key={t} className="flex items-center gap-2">
                 <span className="flex h-5 w-5 items-center justify-center rounded-full bg-lagoon text-[0.7rem] text-abyss" aria-hidden="true">
@@ -105,7 +106,7 @@ export function Hero() {
                 fill
                 loading="eager"
                 fetchPriority="high"
-                quality={80}
+                quality={75}
                 sizes="(min-width:1024px) 34vw, 66vw"
                 className="object-cover"
                 style={{ objectPosition: "36% 50%" }}
@@ -114,7 +115,7 @@ export function Hero() {
 
             {/* foto redonda */}
             <div className="float-slow absolute bottom-[10%] left-0 z-10 aspect-square w-[42%] overflow-hidden rounded-full border-[6px] border-ivory bg-mist shadow-[0_30px_60px_-30px_rgb(6_38_94/0.6)]">
-              <Image src={round.src} alt="" fill loading="eager" quality={75} sizes="(min-width:1024px) 20vw, 42vw" className="object-cover" style={{ objectPosition: "60% 50%" }} />
+              <Image src={round.src} alt="" fill loading="eager" fetchPriority="low" quality={75} sizes="(min-width:1024px) 20vw, 42vw" className="object-cover" style={{ objectPosition: "60% 50%" }} />
             </div>
 
             {/* selo */}
@@ -129,7 +130,7 @@ export function Hero() {
               <div className="mt-3 flex items-end justify-between gap-2">
                 <div>
                   <p className="display text-[1.75rem] leading-none sm:text-[2.125rem]">CKS</p>
-                  <p className="mt-1 text-[0.6875rem] text-ink/60">Carajás</p>
+                  <p className="mt-1 text-xs text-ink/75">Carajás</p>
                 </div>
                 <div className="mb-3 flex flex-1 items-center gap-1 text-royal">
                   <span className="h-px flex-1 border-t-2 border-dotted border-royal/40" />
@@ -138,16 +139,16 @@ export function Hero() {
                 </div>
                 <div className="text-right">
                   <p className="display text-[1.75rem] leading-none text-royal sm:text-[2.125rem]">???</p>
-                  <p className="mt-1 text-[0.6875rem] text-ink/60">Você escolhe</p>
+                  <p className="mt-1 text-xs text-ink/75">Você escolhe</p>
                 </div>
               </div>
-              <div className="ticket-cut mt-4 grid grid-cols-2 gap-2 pt-3 text-[0.6875rem]" style={{ ["--notch" as string]: "#f8f4ec" }}>
+              <div className="ticket-cut mt-4 grid grid-cols-2 gap-2 pt-3 text-xs" style={{ ["--notch" as string]: "#f8f4ec" }}>
                 <div>
-                  <p className="font-bold uppercase tracking-wider text-ink/50">Passageiro</p>
+                  <p className="font-bold uppercase tracking-wider text-ink/75">Passageiro</p>
                   <p className="font-bold text-abyss">Você</p>
                 </div>
                 <div>
-                  <p className="font-bold uppercase tracking-wider text-ink/50">Classe</p>
+                  <p className="font-bold uppercase tracking-wider text-ink/75">Classe</p>
                   <p className="font-bold text-abyss">Sob medida</p>
                 </div>
               </div>

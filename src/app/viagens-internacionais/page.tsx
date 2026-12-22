@@ -24,6 +24,7 @@ export default function InternationalTrips() {
   return (
     <RegionPage
       path={path}
+      whatsappMessage="Olá, GRG! Vim pelo site e quero cotar uma viagem internacional."
       crumb="Viagens internacionais"
       eyebrow="Turismo no exterior"
       h1="Viagens internacionais: o mundo à sua espera"

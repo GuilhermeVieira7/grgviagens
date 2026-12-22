@@ -92,7 +92,7 @@ export const showcase: ShowcaseItem[] = [
     country: "Brasil",
     guide: "gramado",
     photo: "dest-gramado",
-    alt: "Casa de telhado vermelho com uma escultura dourada e canteiros de flores, no centro de Gramado.",
+    alt: "Pedalinhos em forma de cisne no Lago Negro, cercado de pinheiros, em Gramado.",
     blurb: "Serra Gaúcha, gastronomia e clima de serra para desacelerar.",
   },
   {

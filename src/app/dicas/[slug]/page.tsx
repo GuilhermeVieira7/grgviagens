@@ -4,9 +4,9 @@ import { notFound } from "next/navigation";
 import { Arrow } from "@/components/Arrow";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { JsonLd } from "@/components/JsonLd";
-import { siteConfig } from "@/config/site";
 import { guideBySlug, guides } from "@/content/guides";
 import { abs, articleLd } from "@/lib/seo";
+import { contactHref } from "@/lib/whatsapp";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -40,10 +40,11 @@ export default async function GuidePage({ params }: Props) {
   const { slug } = await params;
   const g = guideBySlug(slug);
   if (!g) notFound();
+  const whatsappMessage = `Olá, GRG! Li o guia "${g.title.replace(/\.$/, "")}" no site e quero planejar uma viagem.`;
   const others = guides.filter((o) => o.slug !== g.slug);
 
   return (
-    <main id="conteudo" className="bg-white pt-[calc(var(--header-h)+2rem)]">
+    <main id="conteudo" data-whatsapp={whatsappMessage} className="bg-white pt-[calc(var(--header-h)+2rem)]">
       <article className="wrap pb-20 lg:pb-28">
         <Breadcrumbs items={[{ name: "Guias de viagem", path: "/dicas" }, { name: g.title.replace(/\.$/, ""), path: `/dicas/${g.slug}` }]} />
         <p className="eyebrow mt-6 text-royal">Guia de viagem</p>
@@ -82,7 +83,7 @@ export default async function GuidePage({ params }: Props) {
               Planejar minha viagem <Arrow />
             </Link>
             <a
-              href={siteConfig.whatsappContactUrl}
+              href={contactHref(whatsappMessage)}
               target="_blank"
               rel="noopener noreferrer"
               className="btn btn-outline-light"
